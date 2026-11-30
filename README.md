@@ -30,7 +30,7 @@ Where Acore breaks (a +5 lure that locks the door, lava-looking tiles that are a
 
 - **Technical report:** [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md)
 - **Full benchmark:** [RESULTS.md](RESULTS.md)
-- **World model:** [huggingface.co/ardagoktas-ai/acore-v1](https://huggingface.co/ardagoktas-ai/acore-v1)
+- **World model:** [huggingface.co/ardagoktas-ai/acore-v3](https://huggingface.co/ardagoktas-ai/acore-v3)
 - **Hugging Face:** [huggingface.co/ardagoktas-ai](https://huggingface.co/ardagoktas-ai)
 
 The source code is private; access is available on request.
