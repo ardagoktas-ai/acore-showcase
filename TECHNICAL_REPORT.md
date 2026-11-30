@@ -298,7 +298,7 @@ improve before it helps.
 
 ## 10. Reproducibility
 
-- `python test_v1.py`: 25 engine tests.
+- `python test_v3.py`: 25 engine tests.
 - `python eval_suite.py --seeds 30`: the benchmark, about 9 minutes on 2 CPU cores.
 - `python advisor_check.py`: the oracle and liar advisor check.
 - `python train.py --eval-only <checkpoint>`: held-out world-model metrics.

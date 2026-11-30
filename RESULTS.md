@@ -1,6 +1,6 @@
 # Acore evaluation
 
-Engine: A-CORE v1.9 | seeds per task: 30 | worlds fingerprint: `70829b795e87c2d4` | wall time: 535 s
+Engine: A-CORE v3 | seeds per task: 30 | worlds fingerprint: `70829b795e87c2d4` | wall time: 535 s
 
 Worlds were fixed before this run and the engine was not tuned on these results. Near-optimal = solved within optimal + 2 steps. Acore gets 10 episodes per world; tabular Q-learning gets 400 (its first 10 are shown separately for the same budget). `q_true_state` is privileged: it is given the hidden state (buttons pressed, key, timer) that Acore must infer.
 
