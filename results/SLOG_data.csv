@@ -1,0 +1,81 @@
+model_or_run,set,category,accuracy_pct,blind,reported_spread_pct,source
+"Acore, Run 1",test,all,78.42,yes,,my run
+"Acore, Run 1",gen,all,44.42,yes,,my run
+"Acore, Run 1",gen,CP_3,100,yes,,my run
+"Acore, Run 1",gen,CP_5-12,100,yes,,my run
+"Acore, Run 1",gen,PP_3,100,yes,,my run
+"Acore, Run 1",gen,PP_5-12,100,yes,,my run
+"Acore, Run 1",gen,PP_modif_iobj,100,yes,,my run
+"Acore, Run 1",gen,Q_subj_active,4.0,yes,,my run
+"Acore, Run 1",gen,Q_subj_passive,5.6,yes,,my run
+"Acore, Run 1",gen,center_embed_3,0,yes,,my run
+"Acore, Run 1",gen,center_embed_5-12,0,yes,,my run
+"Acore, Run 1",gen,Q_iobj_ditransV,100,yes,,my run
+"Acore, Run 1",gen,RC_iobj_extracted,0,yes,,my run
+"Acore, Run 1",gen,PP_modif_subj,41.4,yes,,my run
+"Acore, Run 1",gen,RC_modif_iobj,0,yes,,my run
+"Acore, Run 1",gen,RC_modif_subj,0,yes,,my run
+"Acore, Run 1",gen,Q_long_mv,100,yes,,my run
+"Acore, Run 1",gen,Q_modified_NPs,4.1,yes,,my run
+"Acore, Run 1",gen,Q_dobj_ditransV,0,yes,,my run
+"Acore, Run 2",test,all,99.98,yes,,my run
+"Acore, Run 2",gen,all,69.11,yes,,my run
+"Acore, Run 2",gen,CP_3,100,yes,,my run
+"Acore, Run 2",gen,CP_5-12,100,yes,,my run
+"Acore, Run 2",gen,PP_3,100,yes,,my run
+"Acore, Run 2",gen,PP_5-12,100,yes,,my run
+"Acore, Run 2",gen,PP_modif_iobj,100,yes,,my run
+"Acore, Run 2",gen,Q_subj_active,100,yes,,my run
+"Acore, Run 2",gen,Q_subj_passive,100,yes,,my run
+"Acore, Run 2",gen,center_embed_3,100,yes,,my run
+"Acore, Run 2",gen,center_embed_5-12,100,yes,,my run
+"Acore, Run 2",gen,Q_iobj_ditransV,0,yes,,my run
+"Acore, Run 2",gen,RC_iobj_extracted,0,yes,,my run
+"Acore, Run 2",gen,PP_modif_subj,41.4,yes,,my run
+"Acore, Run 2",gen,RC_modif_iobj,64.5,yes,,my run
+"Acore, Run 2",gen,RC_modif_subj,64.7,yes,,my run
+"Acore, Run 2",gen,Q_long_mv,0,yes,,my run
+"Acore, Run 2",gen,Q_modified_NPs,55.5,yes,,my run
+"Acore, Run 2",gen,Q_dobj_ditransV,48.7,yes,,my run
+"Acore, Run 3",test,all,100.0,no,,my run
+"Acore, Run 3",gen,all,92.54,no,,my run
+"Acore, Run 3",gen,CP_3,100,no,,my run
+"Acore, Run 3",gen,CP_5-12,100,no,,my run
+"Acore, Run 3",gen,PP_3,100,no,,my run
+"Acore, Run 3",gen,PP_5-12,100,no,,my run
+"Acore, Run 3",gen,PP_modif_iobj,100,no,,my run
+"Acore, Run 3",gen,Q_subj_active,74.8,no,,my run
+"Acore, Run 3",gen,Q_subj_passive,100,no,,my run
+"Acore, Run 3",gen,center_embed_3,100,no,,my run
+"Acore, Run 3",gen,center_embed_5-12,100,no,,my run
+"Acore, Run 3",gen,Q_iobj_ditransV,100,no,,my run
+"Acore, Run 3",gen,RC_iobj_extracted,100,no,,my run
+"Acore, Run 3",gen,PP_modif_subj,99.7,no,,my run
+"Acore, Run 3",gen,RC_modif_iobj,92.5,no,,my run
+"Acore, Run 3",gen,RC_modif_subj,92.4,no,,my run
+"Acore, Run 3",gen,Q_long_mv,80.1,no,,my run
+"Acore, Run 3",gen,Q_modified_NPs,84.9,no,,my run
+"Acore, Run 3",gen,Q_dobj_ditransV,48.7,no,,my run
+"Acore, Run 4 (final)",test,all,100.0,no,,my run
+"Acore, Run 4 (final)",gen,all,94.69,no,,my run
+"Acore, Run 4 (final)",gen,CP_3,100,no,,my run
+"Acore, Run 4 (final)",gen,CP_5-12,100,no,,my run
+"Acore, Run 4 (final)",gen,PP_3,100,no,,my run
+"Acore, Run 4 (final)",gen,PP_5-12,100,no,,my run
+"Acore, Run 4 (final)",gen,PP_modif_iobj,100,no,,my run
+"Acore, Run 4 (final)",gen,Q_subj_active,100,no,,my run
+"Acore, Run 4 (final)",gen,Q_subj_passive,100,no,,my run
+"Acore, Run 4 (final)",gen,center_embed_3,100,no,,my run
+"Acore, Run 4 (final)",gen,center_embed_5-12,100,no,,my run
+"Acore, Run 4 (final)",gen,Q_iobj_ditransV,100,no,,my run
+"Acore, Run 4 (final)",gen,RC_iobj_extracted,100,no,,my run
+"Acore, Run 4 (final)",gen,PP_modif_subj,99.7,no,,my run
+"Acore, Run 4 (final)",gen,RC_modif_iobj,92.5,no,,my run
+"Acore, Run 4 (final)",gen,RC_modif_subj,92.4,no,,my run
+"Acore, Run 4 (final)",gen,Q_long_mv,90.7,no,,my run
+"Acore, Run 4 (final)",gen,Q_modified_NPs,85.8,no,,my run
+"Acore, Run 4 (final)",gen,Q_dobj_ditransV,48.7,no,,my run
+"Transformer, best incl. pretrained",gen,all,40.6,n/a,1.0,"Li et al. 2023 (EMNLP), Table 5"
+AM-Parser,gen,all,70.8,n/a,4.3,"Li et al. 2023 (EMNLP), Table 5"
+CCG + BERT-base,gen,all,75.9,n/a,6.4,arXiv 2607.02307 v1; withdrawn by the author 2026-08-16 (evaluation-metric mismatch)
+CCG + DeBERTa-v3-large,gen,all,90.7,n/a,4.9,arXiv 2607.02307 v1; withdrawn by the author 2026-08-16 (evaluation-metric mismatch)

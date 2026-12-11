@@ -1,0 +1,10 @@
+model,training_examples,accuracy_pct,blind,note
+Acore,6,85.2,no,"mean of 10 seeds, no grammar given"
+Acore,8,96.3,no,"mean of 10 seeds, no grammar given"
+Acore,10,100.0,no,"mean of 10 seeds, no grammar given"
+Acore,15,100.0,no,"mean of 10 seeds, no grammar given"
+Transformer (1.4M params),100,3.2,n/a,"my baseline run, 1 seed, 4,000 steps, same CPU"
+Transformer (1.4M params),400,37.7,n/a,"my baseline run, 1 seed, 4,000 steps, same CPU"
+Transformer (1.4M params),1600,96.5,n/a,"my baseline run, 1 seed, 4,000 steps, same CPU"
+Acore,25,100.0,no,"add-jump split, 3 seeds"
+Transformer (1.4M params),14670,0.0,n/a,"add-jump split, my baseline run, 1 seed"

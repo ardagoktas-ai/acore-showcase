@@ -1,0 +1,32 @@
+model,split,accuracy_pct,note
+Acore,MCD1,94.8,"blind, exact match, test run once"
+Acore,MCD2,93.8,"blind, exact match, test run once"
+Acore,MCD3,93.1,"blind, exact match, test run once"
+Acore,MCD-mean,93.9,blind
+Acore,MCD1 official dev set,95.2,development data (not blind)
+Acore,MCD2 official dev set,94.0,development data (not blind)
+Acore,MCD3 official dev set,93.9,development data (not blind)
+Transformer,MCD1,34.9,Keysers et al. 2020 / Furrer et al. 2020 (arXiv 2007.08970)
+Transformer,MCD2,8.2,Keysers et al. 2020 / Furrer et al. 2020 (arXiv 2007.08970)
+Transformer,MCD3,10.6,Keysers et al. 2020 / Furrer et al. 2020 (arXiv 2007.08970)
+Transformer,MCD-mean,17.9,Keysers et al. 2020 / Furrer et al. 2020 (arXiv 2007.08970)
+T5-11B,MCD1,61.4,Furrer et al. 2020 (arXiv 2007.08970)
+T5-11B,MCD2,30.1,Furrer et al. 2020 (arXiv 2007.08970)
+T5-11B,MCD3,31.2,Furrer et al. 2020 (arXiv 2007.08970)
+T5-11B,MCD-mean,40.9,Furrer et al. 2020 (arXiv 2007.08970)
+HPD,MCD1,79.6,Guo et al. 2020 (arXiv 2010.07792)
+HPD,MCD2,59.6,Guo et al. 2020 (arXiv 2010.07792)
+HPD,MCD3,67.8,Guo et al. 2020 (arXiv 2010.07792)
+HPD,MCD-mean,69.0,Guo et al. 2020 (arXiv 2010.07792)
+T5-3B + intermediate repr.,MCD1,88.4,Herzig et al. 2021 (arXiv 2104.07478)
+T5-3B + intermediate repr.,MCD2,85.3,Herzig et al. 2021 (arXiv 2104.07478)
+T5-3B + intermediate repr.,MCD3,77.9,Herzig et al. 2021 (arXiv 2104.07478)
+T5-3B + intermediate repr.,MCD-mean,83.8,Herzig et al. 2021 (arXiv 2104.07478)
+LeAR,MCD1,91.7,"Liu et al. 2021, as cited in Drozdov et al. 2022 (arXiv 2209.15003)"
+LeAR,MCD2,89.2,"Liu et al. 2021, as cited in Drozdov et al. 2022 (arXiv 2209.15003)"
+LeAR,MCD3,91.7,"Liu et al. 2021, as cited in Drozdov et al. 2022 (arXiv 2209.15003)"
+LeAR,MCD-mean,90.9,"Liu et al. 2021, as cited in Drozdov et al. 2022 (arXiv 2209.15003)"
+LLM prompting (code-davinci-002),MCD1,94.3,Drozdov et al. 2022 (arXiv 2209.15003)
+LLM prompting (code-davinci-002),MCD2,95.3,Drozdov et al. 2022 (arXiv 2209.15003)
+LLM prompting (code-davinci-002),MCD3,95.5,Drozdov et al. 2022 (arXiv 2209.15003)
+LLM prompting (code-davinci-002),MCD-mean,95.0,Drozdov et al. 2022 (arXiv 2209.15003)
