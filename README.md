@@ -59,6 +59,8 @@ I design my own hardware for Acore: a core accelerator (two versions) and an NPU
 | Sign-off checks (timing at all corners, DRC, LVS, antenna) | all clean | all clean |
 
 Every design is checked bit-exact against a reference model in RTL and gate-level simulation; the NPU driver passes 2,000 random and edge-case problems bit-exact through a cycle-accurate model of the chip.
+
+NPU layout: in progress; I will publish results once they meet my own bar.
 <!-- /chip -->
 
 ## Honest limits
