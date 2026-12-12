@@ -165,6 +165,8 @@ Published results (numbers as printed in the papers):
 
 Honest limits:
 - Settings differ. The models above LeAR use large pre-trained models or LLM prompting; some papers also preprocess inputs or relax matching (for example sorting conjuncts). Acore is trained only on CFQ's own training pairs, on one CPU, and matched exactly.
+- The LLM-prompting row is a prompting method (large pre-trained model, about 1% of the training data, preprocessed inputs), not an equal-footing architecture comparison. Grounded Graph Decoding tuned on dev (Gai et al. 2021, arXiv 2111.03642, Table 2) reaches 98.6 / 67.9 / 77.4 on MCD1 / MCD2 / MCD3, above Acore on MCD1.
+- Speed and robustness (dev set, not blind; see TECHNICAL_REPORT.md section 2.4): median 7.0 ms, p90 59.7 ms, max 105.0 ms per sentence on one CPU core; 26 of 30 noisy non-CFQ sentences gave no output; FLOP not measured.
 - Design choices were tuned on the official dev sets (as in other dev-tuned CFQ results); the test sets were not looked at.
 - CFQ numbers its query variables in an order the training data does not fully determine; this caps exact match slightly.
 - Regression check after this work: COGS test 100.0%, generalization 100.0%; SLOG test 100.0%, generalization 94.7% (unchanged).

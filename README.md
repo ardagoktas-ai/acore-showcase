@@ -1,6 +1,6 @@
 # Acore
 
-Acore is a general AI that I am building on my own, with my own architecture and my own model pipeline. My goal is general intelligence. Today Acore is measured on two kinds of tasks: learning the grammar of a language from examples, and discovering the rules of worlds it has never seen. Every number below says what was measured, under which conditions, and whether the test was blind.
+Acore is my project to build a general AI on my own. My goal is general intelligence, and my direction is to train my own general-purpose weights from random initialisation on existing architectures, without fine-tuning anyone else's model; that model is not trained yet. What is measured today is my rule-learning core, on two kinds of tasks: learning the grammar of a language from examples, and discovering the rules of worlds it has never seen. Every number below says what was measured, under which conditions, and whether the test was blind.
 
 - **Language demo:** [huggingface.co/spaces/ardagoktas-ai/acore-language](https://huggingface.co/spaces/ardagoktas-ai/acore-language)
 - **Unseen-worlds demo:** [huggingface.co/spaces/ardagoktas-ai/acore-worlds](https://huggingface.co/spaces/ardagoktas-ai/acore-worlds)
@@ -21,6 +21,8 @@ Acore is given no grammar. It learns which words do what, how they combine and w
 "Blind" means: I developed only on training and validation data, froze and hashed the code, and ran the test set once. "Not blind" means that a result does not meet all of these conditions; the reason is given under "Honest limits". On SLOG I had seen only per-category scores of my earlier blind run, never a test sentence or an error; this still makes the final run not blind.
 
 A 2026 preprint (arXiv 2607.02307) reported 75.9% ± 6.4 (CCG + BERT-base) and 90.7% ± 4.9 (CCG + DeBERTa-v3-large) on SLOG. Its author withdrew it on 16 August 2026 because of an evaluation-metric mismatch, so I list those numbers for reference only and do not compare against them.
+
+The CFQ comparison with LLM prompting (95.0%) is not an equal-footing architecture comparison: it is a prompting method with a large pre-trained model, about 1% of the training data, preprocessed inputs and normalised outputs. Grounded Graph Decoding, tuned on the dev set (Gai et al. 2021, arXiv 2111.03642, Table 2), reaches 98.6% on MCD1, above my 94.8%, but 67.9% on MCD2 and 77.4% on MCD3.
 
 ![SLOG](results/SLOG_overall.png)
 
@@ -53,6 +55,7 @@ Next to the core, I trained a 27.6M-parameter neural predictor that forecasts th
 - One small rule about English question word order is set by hand; everything else in the language results is learned from the training data.
 - SCAN, COGS and SLOG are synthetic English with small vocabularies. They test structural generalization, not general language ability.
 - Results for other models are taken from their papers, except the SCAN Transformer, which I trained myself (one seed per size).
+- CFQ speed and robustness were measured on the dev set only: on 30 noisy sentences outside the CFQ style, 26 gave no output; p90 time is 59.7 ms; FLOP was not measured (details in the technical report). Grid-world costs (GPU hours, dollars) say nothing about the cost of a general model.
 - In the grid worlds, Acore breaks on a +5 lure that locks the door, lava-looking tiles that are actually safe, 10-step delays and unreliable rules. These cases are measured and kept in [`broken_worlds.json`](broken_worlds.json).
 
 ## More

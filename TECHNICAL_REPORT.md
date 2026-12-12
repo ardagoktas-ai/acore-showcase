@@ -1,5 +1,7 @@
 # Acore: technical report
 
+> **Current direction (2026-12-12).** This page documents the grid-world phase of Acore (a rule-discovery core and a neural predictor for grid worlds) and my language-grammar results. Their numbers describe grid worlds and grammar benchmarks only; they are not evidence about the accuracy or the cost of a general AI. My direction now is to train my own general-purpose model weights from random initialisation, with no fine-tuning of anyone else's model, on existing architectures: a 3:1 hybrid (three linear/state layers, then one grouped-query attention layer) with sparse mixture-of-experts feed-forward layers, RMSNorm and SwiGLU. No such model has been trained yet, and no accuracy, speed or cost result exists for it. My own chip, data centre, cloud and custom GPU runtime are closed. Links that exist today: [results](https://github.com/ardagoktas-ai/acore-showcase), [all numbers](https://github.com/ardagoktas-ai/acore-showcase/blob/main/RESULTS.md), [technical report](https://github.com/ardagoktas-ai/acore-showcase/blob/main/TECHNICAL_REPORT.md), [neural predictor weights](https://huggingface.co/ardagoktas-ai/acore-predictor), [language demo](https://huggingface.co/spaces/ardagoktas-ai/acore-language), [unseen-worlds demo](https://huggingface.co/spaces/ardagoktas-ai/acore-worlds).
+
 **Arda Göktaş** · December 2026 · results only; code and method are private
 
 ## Abstract
@@ -58,6 +60,10 @@ Task: English questions about films and people → SPARQL queries for a knowledg
 
 Blind test, exact match, each split run once on frozen code: MCD1 94.8%, MCD2 93.8%, MCD3 93.1%, mean **93.9%** (official dev: 94.4%, not blind). For comparison, the strongest published systems I found reach 95.0% with LLM prompting and 90.9% (LeAR); a fine-tuned T5-11B reaches 40.9%. Acore was given no grammar of English and no CFQ-specific rules; it learned from CFQ's training pairs alone, on one CPU core, without a pre-trained model.
 
+The CFQ comparison with LLM prompting (95.0%) is not an equal-footing architecture comparison: it is a prompting method with a large pre-trained model, about 1% of the training data, preprocessed inputs and normalised outputs. Grounded Graph Decoding, tuned on the dev set (Gai et al. 2021, arXiv 2111.03642, Table 2), reaches 98.6% on MCD1, above my 94.8%, but 67.9% on MCD2 and 77.4% on MCD3.
+
+**Speed and robustness (dev set, not blind).** On the official CFQ dev set (MCD1 model, one Python process, one CPU core; the dev set is not blind) the parser answered 100 of 100 sampled sentences exactly, with a median of 7.0 ms, p90 59.7 ms and maximum 105.0 ms per sentence; loading the saved model took 0.03 s and the saved table is 5.37 MB. Process memory was 261.0 MB after loading and 340.8 MB after the 100 sentences; about 222 MB of that was already in the process before the engine was loaded, so these figures are not the model's own size. FLOP was not measured. On 30 noisy sentences outside the CFQ style (typos, extra words, other question types), 26 gave no output; the table did not grow (0.0 MB). These are single-core CPU timings from one run, not an equal-accuracy comparison with any other system, and not evidence about the cost of a general AI.
+
 ## 3. Unseen grid worlds
 
 ### 3.1 Setting and stated assumptions
@@ -82,7 +88,7 @@ The claims in this section hold under these assumptions, which are built into Ac
 - It plans with what it has learned.
 - In a new world with new integers it recognises which new objects play the roles of known ones, and it can combine rules learned in two different worlds into one.
 
-The engine's 25-test suite runs in 564 ms on my PC (768 ms before the last round of speed work), with identical decisions.
+The engine's 25-test suite passes 25/25; one run on 2026-12-12 took 594.7 ms. An earlier figure of 564 ms (768 ms before a round of speed work) is not backed by a saved result file, so I do not rely on it.
 
 ### 3.3 Feedback from external testers and what changed
 
@@ -91,7 +97,7 @@ I shared the live demo in developer communities and received detailed feedback f
 | Feedback | Change | Effect |
 |---|---|---|
 | Transfer sometimes makes things worse than starting fresh | Four fixes to how Acore carries knowledge into a new world | Cases where experience hurt in the demo's transfer matrix: 45 → 29 of 256 |
-| The engine is slower than it needs to be | Speed work with identical decisions | Test suite 768 → 564 ms |
+| The engine is slower than it needs to be | Speed work with identical decisions | Faster test suite (the earlier 768 → 564 ms figures are not backed by a saved result file) |
 | The neural predictor does not separate lava from the exit; only ~23% of changed cells are right | Retrained with emphasis on rare events; new metrics (section 4) | Changed cells 34.9% → 95.5%, exit 0% → 76.8%, episode end 0% → 78.8% |
 | Compare against classical RL | Tabular Q-learning baselines on the same worlds and seeds | Section 3.5 |
 | Use a real methodology: meta-RL as the main rival, oracle and random bounds, many seeds, wrong-rule transfer, id shuffling, belief probes, ablations, frozen worlds, and worlds built to break it | Frozen evaluation suite, RL² baseline, stress worlds, a belief probe and `broken_worlds.json` | Sections 3.4 to 3.6 |
@@ -214,7 +220,7 @@ With the current neural predictor as the advisor, the benchmark shows **no measu
 
 ## 7. Reproducibility and access
 
-The code is private. For every blind result, the code was frozen and its SHA-256 hash recorded before the test; the hashes, the frozen code and the full result files are available for due diligence on request. Results for other models are taken from their papers, except the SCAN Transformer and the RL² and Q-learning baselines, which I ran myself. GPU work for the grid-world part of this report: one rented H100 for about 3.4 hours (about $16), with the current neural predictor and RL² trained at the same time.
+The code is private. For every blind result, the code was frozen and its SHA-256 hash recorded before the test; the hashes, the frozen code and the full result files are available for due diligence on request. Results for other models are taken from their papers, except the SCAN Transformer and the RL² and Q-learning baselines, which I ran myself. GPU work for the grid-world part of this report: one rented H100 for about 3.4 hours (about $16), with the current neural predictor and RL² trained at the same time. These costs belong to the grid-world experiments only and say nothing about the cost of training a general language model.
 
 ## References
 
