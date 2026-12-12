@@ -1,6 +1,6 @@
 # Acore
 
-Acore is a general AI that I am building on my own, from the learning core up to my own chip design. My goal is general intelligence. Today Acore is measured on two kinds of tasks: learning the grammar of a language from examples, and discovering the rules of worlds it has never seen. Every number below says what was measured, under which conditions, and whether the test was blind.
+Acore is a general AI that I am building on my own, with my own architecture and my own model pipeline. My goal is general intelligence. Today Acore is measured on two kinds of tasks: learning the grammar of a language from examples, and discovering the rules of worlds it has never seen. Every number below says what was measured, under which conditions, and whether the test was blind.
 
 - **Language demo:** [huggingface.co/spaces/ardagoktas-ai/acore-language](https://huggingface.co/spaces/ardagoktas-ai/acore-language)
 - **Unseen-worlds demo:** [huggingface.co/spaces/ardagoktas-ai/acore-worlds](https://huggingface.co/spaces/ardagoktas-ai/acore-worlds)
@@ -45,23 +45,6 @@ Next to the core, I trained a 27.6M-parameter neural predictor that forecasts th
 | Exit (+100) recognised | 0% | **76.8%** |
 | Episode end recognised | 0% | **78.8%** |
 | Next frame exactly right | 31.2% | **70.0%** |
-
-## Hardware
-
-<!-- chip -->
-I design my own hardware for Acore: a core accelerator (two versions) and an NPU, with my own driver. These are designs, measured in simulation and in the open-source SkyWater 130 nm physical-design flow; no chip has been manufactured.
-
-| | Core accelerator v0.1 | Core accelerator v0.2 |
-|---|---|---|
-| Clock, guaranteed at all 9 process/voltage/temperature corners | 13.3 MHz | 35.7 MHz |
-| Clock at the typical corner | 22.4 MHz | 65.3 MHz |
-| Die area (130 nm) | 0.52 mm² | 0.87 mm² |
-| Sign-off checks (timing at all corners, DRC, LVS, antenna) | all clean | all clean |
-
-Every design is checked bit-exact against a reference model in RTL and gate-level simulation; the NPU driver passes 2,000 random and edge-case problems bit-exact through a cycle-accurate model of the chip.
-
-NPU layout: in progress; I will publish results once they meet my own bar.
-<!-- /chip -->
 
 ## Honest limits
 

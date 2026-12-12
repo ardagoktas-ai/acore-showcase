@@ -206,30 +206,13 @@ I checked this with two synthetic advisors that read the true rules of the world
 
 With the current neural predictor as the advisor, the benchmark shows **no measurable gain**. Trust settles at 0.2–0.5, and in one task first-episode success drops (50% → 17% after an unrelated source world). The reason is the same as in section 4: the cases where Acore lacks knowledge are new objects in new worlds, and the predictor cannot infer their meaning from one episode either. The integration and its safety are in place; the predictor's rule inference is what must improve before it helps.
 
-## 6. Hardware
-
-<!-- chip -->
-I design my own hardware for Acore: a core accelerator (two versions) and an NPU, with my own driver. These are designs, measured in simulation and in the open-source SkyWater 130 nm physical-design flow; no chip has been manufactured.
-
-| | Core accelerator v0.1 | Core accelerator v0.2 |
-|---|---|---|
-| Clock, guaranteed at all 9 process/voltage/temperature corners | 13.3 MHz | 35.7 MHz |
-| Clock at the typical corner | 22.4 MHz | 65.3 MHz |
-| Die area (130 nm) | 0.52 mm² | 0.87 mm² |
-| Sign-off checks (timing at all corners, DRC, LVS, antenna) | all clean | all clean |
-
-Every design is checked bit-exact against a reference model in RTL and gate-level simulation; the NPU driver passes 2,000 random and edge-case problems bit-exact through a cycle-accurate model of the chip.
-
-NPU layout: in progress; I will publish results once they meet my own bar.
-<!-- /chip -->
-
-## 7. Limitations and next steps
+## 6. Limitations and next steps
 
 - Language: my best SLOG result is not blind; my best blind SLOG result (69.1%) is below AM-Parser (70.8%). COGS and SCAN are not blind. SCAN, COGS and SLOG are synthetic English with small vocabularies; they test structural generalization, not general language ability. One rule about English question word order is set by hand.
 - Grid worlds: the worlds are small and the assumptions in section 3.1 are strong; nothing here is claimed beyond them. The next engine work follows from section 3.6: test beliefs that predict danger instead of avoiding them forever, handle stochastic rules, handle longer delays, and isolate hidden effects of rewarding objects.
 - Neural predictor: it needs to infer rules from context (longer contexts, training across episodes) before it can help Acore in new worlds; long rollouts drift after about 10 steps.
 
-## 8. Reproducibility and access
+## 7. Reproducibility and access
 
 The code is private. For every blind result, the code was frozen and its SHA-256 hash recorded before the test; the hashes, the frozen code and the full result files are available for due diligence on request. Results for other models are taken from their papers, except the SCAN Transformer and the RL² and Q-learning baselines, which I ran myself. GPU work for the grid-world part of this report: one rented H100 for about 3.4 hours (about $16), with the current neural predictor and RL² trained at the same time.
 
