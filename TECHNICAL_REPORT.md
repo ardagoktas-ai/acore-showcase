@@ -234,3 +234,6 @@ Copyright © 2026 Arda Göktaş. All rights reserved.
 
 - Boru hatti ve butce durumu: belge bazli kopya eleyen veri hazirlama (prep_corpus.py) ve varsayim tabanli GPU butce tablosu (gpu_budget.py) eklendi. CPU deneyleri tamamlandi; genel sohbet kalitesi ve GPU token maliyeti henuz olculmedi.
 
+
+- Temizlenmis CPU iskelet kosusu (retrain_clean.py, 3:1 hibrit + seyrek MoE, rastgele agirlik, fine-tuning yok): 7026304 param, 1200 adim (464.4 sn, CPU), 1137392 karakter (5589 eski satir atildi), 24576 deterministik val token, val_loss=4.4845 (val_ppl=88.64). Sinir: repo ici metin, CPU iskeleti; genel sohbet veya GPU maliyet kaniti degildir.
+
