@@ -231,3 +231,6 @@ The code is private. For every blind result, the code was frozen and its SHA-256
 - Keysers, D. et al. (2020). Measuring compositional generalization: a comprehensive method on realistic data (CFQ). ICLR. arXiv 1912.09713.
 
 Copyright © 2026 Arda Göktaş. All rights reserved.
+
+- Boru hatti ve butce durumu: belge bazli kopya eleyen veri hazirlama (prep_corpus.py) ve varsayim tabanli GPU butce tablosu (gpu_budget.py) eklendi. CPU deneyleri tamamlandi; genel sohbet kalitesi ve GPU token maliyeti henuz olculmedi.
+
